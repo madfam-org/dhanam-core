@@ -113,12 +113,13 @@ welcome.
 
 ## Security baseline
 
-- **`next` is pinned to 16.3.8** in every workspace that declares it
+- **`next` is pinned to 16.4.5** in every workspace that declares it
   (`apps/web`, `packages/ui`, `packages/shared`, `packages/simulations`,
   `packages/config`). GHSA-vcvr-r3jv-pc5j is a critical remote code execution
   in `next/og` `ImageResponse` affecting `next >=16.2.0 <16.3.6`. Dhanam Core
   does not import `next/og`, but it was on 16.3.3 and was moved to the patched
-  release. Do not pin an older 16.x.
+  release. It moved again to 16.4.5 (dhanam-core#10, 2026-11-29) for the
+  Next.js advisories published in November 2026. Do not pin an older 16.x.
 - **`eslint-config-next` and `@next/eslint-plugin-next` stay on `^15.1.6`.**
   Moving them to 16 breaks the `FlatCompat`-based shared config in
   `packages/config/eslint/nextjs.mjs`. They are lint-time only and never ship
